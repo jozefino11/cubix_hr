@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        th {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body>
+ <h2>Welcome to the HR application!</h2>
+<table>
+    <tr>
+      <th>Id</th>
+      <th>Név</th>
+      <th>Munkakör</th>
+      <th>Fizetés</th>
+      <th>Entry date</th>
+
+    </tr>
+    <tr th:each="employee : ${employees}">
+        <td th:text="${employee.id}"></td>
+        <td><a th:href="@{/employeeform/{id}(id=${employee.id})}" th:text="${employee.name}"></a></td>
+        <td th:text="${employee.job}"></td>
+        <td th:text="${employee.salary}"></td>
+        <td th:text="${#temporals.format(employee.startOfWork, 'yyyy.MM.dd HH:mm')}"></td>
+        <td>
+            <form th:action="@{/delete/{id}(id=${employee.id})}" method="post" style="display:inline;">
+                <input type="hidden" name="_method" value="delete"/>
+                <button type="submit" style="background:none; border:none; color:blue; cursor:pointer;">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+
+</table>
+
+
+ <form th:object="${newEmployee}" method="post" th:action="@{/employee}">
+     Id: <input th:field="*{id}"/><br/>
+     Name: <input th:field="*{name}"/><br/>
+     Job: <input th:field="*{job}"/><br/>
+     Salary: <input th:field="*{salary}"/><br/>
+     StartOfWork: <input type="datetime-local" th:field="*{startOfWork}"/><br/>
+     <input type="submit" value="Create"/>
+ </form>
+
+
+</body>
+</html>
