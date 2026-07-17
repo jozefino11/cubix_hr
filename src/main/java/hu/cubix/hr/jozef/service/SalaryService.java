@@ -7,17 +7,15 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class SalaryService {
-    @Autowired
-    private EmployeeService employeeService;
-    private Employee employee;
+@Autowired
+private EmployeeService employeeService;
+private Employee employee;
 
-    public void getNewSalary(Employee employee) {
-        float f1 = employee.getSalary() * ((100f + employeeService.getPayRaisePercent(employee)) / 100);
-        int newSalary = (int) f1;
-        employee.setSalary(newSalary);
+public void getNewSalary(Employee employee){
+    float f1=employee.getSalary()*((100f+employeeService.getPayRaisePercent(employee))/100);
+    int newSalary=(int)f1;
+    employee.setSalary(newSalary);
 
-    }
-
-    ;
+};
 
 }

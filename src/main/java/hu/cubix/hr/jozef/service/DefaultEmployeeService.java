@@ -5,9 +5,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 
 //@Service
-public class DefaultEmployeeService implements EmployeeService {
+public class DefaultEmployeeService extends ParentEmployeeService{
     @Override
-    public int getPayRaisePercent(Employee employee) {
+    public int getPayRaisePercent(Employee employee){
         return 5;
     }
 }

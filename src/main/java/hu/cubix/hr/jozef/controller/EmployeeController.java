@@ -1,9 +1,12 @@
 package hu.cubix.hr.jozef.controller;
 
+import hu.cubix.hr.jozef.mapper.EmployeeMapper;
 import hu.cubix.hr.jozef.model.Employee;
 import hu.cubix.hr.jozef.service.DefaultEmployeeService;
 import hu.cubix.hr.jozef.service.EmployeeService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,87 +15,90 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import hu.cubix.hr.jozef.dto.EmployeeDto;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/employees")
 public class EmployeeController {
 
     @Autowired
-    EmployeeService employeeService;
+    private EmployeeService employeeService;
 
-    private Map<Long, EmployeeDto> employees = new HashMap<>();
+    @Autowired
+    private EmployeeMapper employeeMapper;
 
-    {
-        employees.put(1L, new EmployeeDto(1L, "developer", 400000, LocalDateTime.now()));
-        employees.put(2L, new EmployeeDto(2L, "teacher", 550000, LocalDateTime.now()));
-    }
+
 
     @GetMapping
     public List<EmployeeDto> findAll() {
-        return new ArrayList<>(employees.values());
+        List<Employee> allEmployees=employeeService.getAllEmployees();
+
+        return employeeMapper.employeesToEmployeeDtos(allEmployees);
     }
 
 
     @GetMapping("/{id}")
-    public ResponseEntity<EmployeeDto> findById(@PathVariable long id) {
-        EmployeeDto employeeDto = employees.get(id);
-        if (employeeDto == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(employeeDto);
+    public EmployeeDto findById(@PathVariable long id) {
+        Employee employee=employeeService.findById(id);
+        
+        return employeeMapper.employeeToDto(employee);
     }
 
 
     @PostMapping
-    public ResponseEntity<EmployeeDto> create(@RequestBody EmployeeDto employeeDto) {
-        if (employees.containsKey(employeeDto.getId()))
-            return ResponseEntity.badRequest().build();
+    public EmployeeDto create(@RequestBody @Valid EmployeeDto employeeDto) {
+        
 
-        employees.put(employeeDto.getId(), employeeDto);
-        return ResponseEntity.ok(employeeDto);
+
+        Employee employee=employeeMapper.DtoToEmployee(employeeDto);
+
+        Employee savedEmployee=employeeService.postEmployee(employee);
+        if(savedEmployee==null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+       return employeeMapper.employeeToDto(savedEmployee);
+        
     }
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<EmployeeDto> update(@PathVariable long id, @RequestBody EmployeeDto employeeDto) {
+    public EmployeeDto update(@PathVariable long id, @RequestBody @Valid EmployeeDto employeeDto) {
         employeeDto.setId(id);
-        if (!employees.containsKey(id))
-            return ResponseEntity.notFound().build();
-
-        employees.put(id, employeeDto);
-        return ResponseEntity.ok(employeeDto);
+        
+            Employee employee=employeeMapper.DtoToEmployee(employeeDto);
+            Employee updatedEmployee=employeeService.update(employee, id);
+            
+            return employeeMapper.employeeToDto(updatedEmployee);
+        
+    
     }
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable long id) {
-        employees.remove(id);
+        employeeService.delete(id);
     }
 
-    @GetMapping(params = "salaryOverLimit")
-    public List<EmployeeDto> getEmployeesOverSalary(@RequestParam Integer salaryOverLimit) {
-        List<EmployeeDto> result = new ArrayList<>();
-        for (EmployeeDto employee : employees.values()) {
-            if (employee.getSalary() > salaryOverLimit) {
 
-                result.add(employee);
-            }
-        }
-        return result;
+    @GetMapping(params="salaryOverLimit")
+    public List<EmployeeDto> getEmployeesOverSalary(@RequestParam Integer salaryOverLimit) {
+       List <Employee> filteredEmployees=employeeService.getEmployeesBySalaryOverLimit(salaryOverLimit);
+
+       return employeeMapper.employeesToEmployeeDtos(filteredEmployees);
     }
 
 
     @PostMapping("/getpayraisepercent")
-    public int getPayRaisePercent(@RequestBody EmployeeDto employeeDto) {
+    public int getPayRaisePercent(@RequestBody @Valid EmployeeDto employeeDto){
 
-        Employee employee = new Employee();
+        Employee employee=new Employee();
 
         employee.setId(employeeDto.getId());
         employee.setJob(employeeDto.getJob());
         employee.setSalary(employeeDto.getSalary());
         employee.setStartOfWork(employeeDto.getStartOfWork());
 
-        return employeeService.getPayRaisePercent(employee);
+         return employeeService.getPayRaisePercent(employee);
     }
 }

@@ -9,8 +9,8 @@ import org.springframework.context.annotation.Profile;
 @Configuration
 @Profile("smart")
 public class SmartConfiguration {
-    @Bean
-    public EmployeeService employeeService() {
-        return new SmartEmployeeService();
-    }
+ @Bean
+ public EmployeeService employeeService(){
+     return new SmartEmployeeService();
+ }
 }

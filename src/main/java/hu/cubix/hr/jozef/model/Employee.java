@@ -1,5 +1,4 @@
 package hu.cubix.hr.jozef.model;
-
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -13,13 +12,13 @@ public class Employee {
     public int salary;
     public LocalDateTime startOfWork;
 
-    public Employee() {
+    public Employee(){
 
     }
 
     public Employee(Long id, String name, String job, int salary, LocalDateTime startOfWork) {
         this.id = id;
-        this.name = name;
+        this.name=name;
         this.job = job;
         this.salary = salary;
         this.startOfWork = startOfWork;

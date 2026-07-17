@@ -20,28 +20,30 @@ import org.springframework.stereotype.Service;
 
 @SpringBootApplication
 public class HrApplication implements CommandLineRunner {
-    @Autowired
-    SalaryService salaryService;
-    private Employee employee;
+@Autowired
+SalaryService salaryService;
+private Employee employee;
 
-    public static void main(String[] args) {
-        SpringApplication.run(HrApplication.class, args);
-    }
-
-
-    @Override
-    public void run(String... args) throws Exception {
-
-        Employee employee1 = new Employee(1L, "Erős János", "doctor", 100000, LocalDate.of(2020, Month.JANUARY, 18).atStartOfDay());
-        Employee employee2 = new Employee(2L, "Hajós Béla", "engineer", 100000, LocalDate.of(2010, Month.DECEMBER, 27).atStartOfDay());
-        salaryService.getNewSalary(employee1);
-        salaryService.getNewSalary(employee2);
-        System.out.println(employee1.getSalary());
-        System.out.println(employee2.getSalary());
+	public static void main(String[] args) {
+		SpringApplication.run(HrApplication.class, args);
+	}
 
 
-        //salaryService.getNewSalary(new Employee(56L, "doctor", 100000, LocalDateTime.now()));
 
 
-    }
+	@Override
+	public void run(String... args) throws Exception {
+
+		Employee employee1=new Employee(1L, "Erős János", "doctor", 100000, LocalDate.of(2020, Month.JANUARY, 18).atStartOfDay());
+		Employee employee2=new Employee(2L, "Hajós Béla", "engineer", 100000, LocalDate.of(2010, Month.DECEMBER, 27).atStartOfDay());
+		salaryService.getNewSalary(employee1);
+		salaryService.getNewSalary(employee2);
+		System.out.println(employee1.getSalary());
+		System.out.println(employee2.getSalary());
+
+		
+	//salaryService.getNewSalary(new Employee(56L, "doctor", 100000, LocalDateTime.now()));
+
+
+	}
 }

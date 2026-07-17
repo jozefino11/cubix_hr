@@ -1,15 +1,25 @@
 package hu.cubix.hr.jozef.dto;
 
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Positive;
+
 import java.time.LocalDateTime;
 
 public class EmployeeDto {
 
     public Long id;
+
+    @NotEmpty
     public String job;
+
+    @Positive
     public int salary;
+
+    @PastOrPresent
     public LocalDateTime startOfWork;
 
-    public EmployeeDto() {
+    public EmployeeDto(){
     }
 
     public EmployeeDto(Long id, String job, int salary, LocalDateTime startOfWork) {

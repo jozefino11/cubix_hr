@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Ez a modify Employee oldal.</h2>
+
+    <form th:object="${employee}" method="post" th:action="@{/modifyEmployee}">
+        Id: <input th:field="*{id}"/><br/>
+        Name: <input th:field="*{name}"/><br/>
+        Job: <input th:field="*{job}"/><br/>
+        Salary: <input th:field="*{salary}"/><br/>
+        <input type="submit" value="Modify"/>
+    </form>
+
+
+</body>
+</html>
